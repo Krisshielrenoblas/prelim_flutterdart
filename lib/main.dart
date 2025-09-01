@@ -1,106 +1,132 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  dartFundamentals();
   runApp(MyApp());
 }
-//dart fundamental
-void dartFundamentals() {
-  int age = 18;
-  double grade = 1.5;
-  String name = "Krisshiel";
-  bool isStudent = true;
 
-  //list and map
-  List<String> subjects = ["Networking", "CC302", "GEELEC"];
-  Map<String, double> scores = {"Networking": 1.8, "CC302": 2.0, "GEELEC": 1.5};
-
-  // for loop
-  for (int i = 1; i <= 5; i++) {
-    print("For Loop: $i");
-  }
-
-  //while loop
-  int i = 1;
-  while (i <= 5) {
-    print("While Loop: $i");
-    i++;
-  }
-
-  //final and const
-  final school = "Mater Dei College";
-  const pi = 1.2345;
-
-  print("Name: $name, Age: $age, Grade: $grade, Is Student: $isStudent");
-  print("Subjects: $subjects");
-  print("Scores: $scores");
-  print("School: $school, Pi: $pi");
-}
-//Main app widget
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Prelim App',
+      title: 'Custom Flutter App',
+      theme: ThemeData(
+        primarySwatch: Colors.amber,
+      ),
       home: HomePage(),
       debugShowCheckedModeBanner: false,
     );
   }
 }
-//home page
+
 class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Prelim App"),
-        backgroundColor: Colors.pink[70],
+        title: Text('My Flutter App'),
+        backgroundColor: Colors.amber,
+        actions: [
+          Tooltip(
+            message: 'Search',
+            child: IconButton(
+              icon: Icon(Icons.search),
+              onPressed: () {},
+            ),
+          ),
+          Tooltip(
+            message: 'Notifications',
+            child: IconButton(
+              icon: Icon(Icons.notifications),
+              onPressed: () {},
+            ),
+          ),
+        ],
       ),
-      backgroundColor: Colors.pink[80],
-      body: Center(
-        child: Padding(
-          padding: EdgeInsets.all(20),
-          child: Column(
+      body: Column(
+        children: [
+          SizedBox(height: 20),
+          Text(
+            'Welcome to the App!',
+            style: TextStyle(
+              fontSize: 20,
+              color: Colors.blue,
+            ),
+          ),
+          SizedBox(height: 20),
+          Image.network(
+            'https://images.pexels.com/photos/168938/pexels-photo-168938.jpeg',
+            height: 200,
+            width: 300,
+            fit: BoxFit.cover,
+          ),
+          SizedBox(height: 20),
+          Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                "Steps to Set Up Flutter & Dart:",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
+              Tooltip(
+                message: 'Edit',
+                child: ElevatedButton.icon(
+                  onPressed: () {},
+                  icon: Icon(Icons.edit),
+                  label: Text('Edit'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                  ),
+                ),
               ),
-              SizedBox(height: 10),
-              Text(
-                '''1. Install Flutter SDK\n2. Install Dart SDK\n
-                3. Use VS Code or Android Studio\n4. Run flutter doctor\n5. Create project: flutter create project_name\n6. Open folder\n7. Run: flutter run''',
-                textAlign: TextAlign.center,
+              SizedBox(width: 10),
+              Tooltip(
+                message: 'Delete',
+                child: ElevatedButton.icon(
+                  onPressed: () {},
+                  icon: Icon(Icons.delete),
+                  label: Text('Delete'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red,
+                  ),
+                ),
               ),
-              SizedBox(height: 20),
-              Text(
-                "Flutter is the framework.\nDart is the programming language.",
-                style: TextStyle(fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
+            ],
+          ),
+        ],
+      ),
+      bottomNavigationBar: BottomAppBar(
+        color: Colors.amber,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Tooltip(
+                message: 'Profile',
+                child: IconButton(
+                  icon: Icon(Icons.person),
+                  onPressed: () {},
+                ),
+              ),
+              Tooltip(
+                message: 'Home',
+                child: IconButton(
+                  icon: Icon(Icons.home),
+                  onPressed: () {},
+                ),
+              ),
+              Tooltip(
+                message: 'Settings',
+                child: IconButton(
+                  icon: Icon(Icons.settings),
+                  onPressed: () {},
+                ),
+              ),
+              Spacer(),
+              Image.asset(
+                'assets/pexels-lalesh-168938.jpg',
+                height: 40,
+                width: 40,
               ),
             ],
           ),
         ),
-      ),
-
-      //buttom navigation
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Colors.pink[50],
-        selectedItemColor: Colors.pink[200],
-        unselectedItemColor: Colors.pink[200],
-        currentIndex: 0, 
-        items: [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: "Home",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: "Settings",
-          ),
-        ],
       ),
     );
   }
